@@ -1,23 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Site Principal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fundo: #14161f;
+            --superficie: #1c1f2c;
+            --borda: #2c3042;
+            --texto: #e8e6f0;
+            --texto-suave: #9b99b0;
+            --destaque: #8b9cff;
+            --destaque-fundo: rgba(139, 156, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--fundo);
+            color: var(--texto);
+            font-family: "DM Sans", system-ui, sans-serif;
+            font-size: 1.05rem;
+            line-height: 1.65;
+            min-height: 100vh;
+            padding: 4rem 1.5rem 5rem;
+        }
+
+        main {
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        h1, h2 {
+            font-family: "Bricolage Grotesque", system-ui, sans-serif;
+            line-height: 1.15;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 7vw, 3.4rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.25rem;
+        }
+
+        .intro {
+            color: var(--texto-suave);
+            max-width: 38rem;
+        }
+
+        a { color: var(--destaque); }
+
+        a:focus-visible {
+            outline: 2px solid var(--destaque);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        .intro a { text-underline-offset: 3px; }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 500;
+            margin: 3rem 0 1rem;
+        }
+
+        ul { list-style: none; }
+
+        .projetos li + li { margin-top: 0.5rem; }
+
+        .projetos a {
+            display: block;
+            padding: 0.9rem 1.1rem;
+            background: var(--superficie);
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            color: var(--texto);
+            text-decoration: none;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .projetos a:hover {
+            border-color: var(--destaque);
+            background: var(--destaque-fundo);
+        }
+
+        .projetos .nota {
+            display: block;
+            color: var(--texto-suave);
+            font-size: 0.9rem;
+            margin-top: 0.15rem;
+        }
+
+        .github {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.55rem 1.1rem;
+            border: 1px solid var(--destaque);
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.15s;
+        }
+
+        .github:hover { background: var(--destaque-fundo); }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
+        }
+    </style>
 </head>
 <body>
-    <h1>Olá, esta é a Página Principal.</h1>
-    <p>Clique nos links abaixo para acessar as subpáginas.Todas elas foram feitas em HTML5 e CSS3, com base nas aulas do <a href="https://www.youtube.com/@CursoemVideo" target="_blank">Canal Curso em Vídeo</a> do Youtube.</p>
-    <ul>
-        <h2>Links para Subpáginas:</h2>
-        <li><a href="https://github.com/DanichelsonHD">Meu Github</a>
-        <li><a href="https://danichelsonhd.github.io/html-css/problemadasatividades/">Erros nas atividades do Azup</a>
-        <li><a href="https://danichelsonhd.github.io/html-css/desafios/d010%20-%20Resolu%C3%A7%C3%A3o/">Desafio 10 - Android</a>
-        <li><a href="https://danichelsonhd.github.io/html-css/desafios/d012%20-%20Resolu%C3%A7%C3%A3o/">Desafio 12 - Cordel</a>
-        <li><a href="https://danichelsonhd.github.io/html-css/desafios/d013/">Desafio 12+1 - Redes Sociais</a>
-        <li><a href="https://danichelsonhd.github.io/javascript/jogoDaVelha/">Jogo da Velha (Pode estar bugado dependendo da resolução do monitor, programei bem malzinho)</a>
-        <li><a href="https://danichelsonhd.github.io/javascript/testeLogica/">Teste de Lógica - Cássio</a>
-    </ul>
+    <main>
+        <h1>Olá, esta é a Página Principal.</h1>
+        <p class="intro">Clique nos links abaixo para acessar as subpáginas. Todas elas foram feitas em HTML5 e CSS3, com base nas aulas do <a href="https://www.youtube.com/@CursoemVideo" target="_blank" rel="noopener">Canal Curso em Vídeo</a> do Youtube.</p>
+
+        <a class="github" href="https://github.com/DanichelsonHD">Meu Github</a>
+
+        <h2>Links para Subpáginas</h2>
+        <ul class="projetos">
+            <li><a href="https://danichelsonhd.github.io/html-css/desafios/d010%20-%20Resolu%C3%A7%C3%A3o/">Desafio 10 - Android</a></li>
+            <li><a href="https://danichelsonhd.github.io/html-css/desafios/d012%20-%20Resolu%C3%A7%C3%A3o/">Desafio 12 - Cordel</a></li>
+            <li><a href="https://danichelsonhd.github.io/html-css/desafios/d013/">Desafio 12+1 - Redes Sociais</a></li>
+            <li><a href="https://danichelsonhd.github.io/javascript/jogoDaVelha/">Jogo da Velha<span class="nota">Pode estar bugado dependendo da resolução do monitor, programei bem malzinho.</span></a></li>
+            <li><a href="https://danichelsonhd.github.io/javascript/testeLogica/">Teste de Lógica - Cássio</a></li>
+            <li><a href="https://danichelsonhd.github.io/Tretis">Tretis<span class="nota">Evitando copyright...</span></a></li>
+            <li><a href="https://danichelsonhd.github.io/Mahjong">Mahjong</a></li>
+        </ul>
+    </main>
 </body>
 </html>
